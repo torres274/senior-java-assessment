@@ -1,0 +1,5 @@
+payments:
+  webhooks:
+    signing-secret: test-secret
+    max-attempts: 3
+    worker-enabled: false

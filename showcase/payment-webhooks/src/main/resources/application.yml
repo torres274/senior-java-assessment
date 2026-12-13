@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payments
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+payments:
+  webhooks:
+    # Real secret comes from the environment, never from the repo.
+    signing-secret: ${WEBHOOK_SIGNING_SECRET:local-dev-secret}
+    tolerance: PT5M
+    max-attempts: 5
+    retry-delay: PT1M
